@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Queen</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1b1b1b, #000);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* container */
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 60px;
+            max-width: 900px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.15);
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* title */
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #FFD700, #FFB700, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            opacity: .7;
+            margin-bottom: 30px;
+        }
+
+        /* counter */
+
+        .counter,
+        .minutes {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #FFD700;
+        }
+
+        /* message */
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 2;
+            border-left: 3px solid gold;
+            padding: 30px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            min-height: 160px;
+        }
+
+        /* buttons */
+
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(45deg, #FFD700, #C89B3C);
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            border-radius: 40px;
+            color: black;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .4s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px gold;
+        }
+
+        /* music button */
+
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: gold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* signature */
+
+        .signature {
+            margin-top: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            opacity: .85;
+        }
+
+        /* particles */
+
+        .particle {
+            position: absolute;
+            color: #FFD700;
+            font-size: 20px;
+            animation: float 8s linear infinite;
+            opacity: .6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* roses */
+
+        .petal {
+            position: absolute;
+            font-size: 24px;
+            animation: fall 10s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* celebration */
+
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            animation: pop 1s ease;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.5);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <button onclick="playMusic()" class="music-btn">🎵 Play Our Song</button>
+
+    <audio id="bgMusic" loop>
+        <source src="./Ek Ka Nam Sinu or Ektha Junnu(KoshalWorld.Com).mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+
+        <h1>For The Nitu Who Owns My Heart</h1>
+
+        <p class="subtitle">A small place on the internet made only for you.</p>
+
+        <div class="counter">
+            ❤️ Loving You For <span id="days"></span> Days
+        </div>
+
+        <div class="minutes">
+            ❤️ Loving You For <span id="minutes"></span> Minutes
+        </div>
+
+        <div class="minutes">
+            ❤️ Loving You For <span id="seconds"></span> Seconds
+        </div>
+
+        <div class="message" id="letter"></div>
+
+        <div class="buttons">
+
+            <button onclick="forgive()">Forgive Me ❤️</button>
+
+            <button onclick="hug()">Send A Hug 🤗</button>
+
+            <button onclick="surprise()">Open My Heart 🎁</button>
+
+        </div>
+
+        <div class="signature">
+            — Yours Always<br>
+            <b>Dudu</b>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* particles */
+
+        for (let i = 0; i < 35; i++) {
+            let p = document.createElement("div")
+            p.className = "particle"
+            p.innerHTML = "✦"
+            p.style.left = Math.random() * 100 + "vw"
+            p.style.animationDuration = (5 + Math.random() * 5) + "s"
+            p.style.fontSize = (15 + Math.random() * 20) + "px"
+            document.body.appendChild(p)
+        }
+
+        /* roses */
+
+        for (let i = 0; i < 20; i++) {
+            let r = document.createElement("div")
+            r.className = "petal"
+            r.innerHTML = "🌹"
+            r.style.left = Math.random() * 100 + "vw"
+            r.style.animationDuration = (7 + Math.random() * 5) + "s"
+            document.body.appendChild(r)
+        }
+
+        /* LOVE TIMER */
+
+        const startDate = new Date("2024-11-30T00:00:00")
+
+        function updateLoveTime() {
+
+            const now = new Date()
+
+            const diff = now - startDate
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+
+            const minutes = Math.floor(diff / (1000 * 60))
+
+            const seconds = Math.floor(diff / 1000)
+
+            document.getElementById("days").innerText = days.toLocaleString()
+
+            document.getElementById("minutes").innerText = minutes.toLocaleString()
+
+            document.getElementById("seconds").innerText = seconds.toLocaleString()
+
+        }
+
+        updateLoveTime()
+
+        setInterval(updateLoveTime, 1000)
+
+        /* music */
+
+        function playMusic() {
+            document.getElementById("bgMusic").play()
+        }
+
+        /* typewriter */
+
+        const text = `
+
+My Dearest,
+
+If I could rewrite this moment,
+I would replace every mistake
+with a thousand gentle words.
+
+You are the calm in my chaos,
+the warmth in my coldest nights,
+and the smile my world revolves around.
+
+Tonight I stand here not with excuses,
+but with a heart that simply says —
+
+I am truly sorry.
+
+And I promise to love you better,
+every single day.
+
+`
+
+        let i = 0
+
+        function type() {
+            if (i < text.length) {
+                document.getElementById("letter").innerHTML += text.charAt(i)
+                i++
+                setTimeout(type, 35)
+            }
+        }
+
+        type()
+
+        /* forgive animation */
+
+        function forgive() {
+
+            for (let i = 0; i < 30; i++) {
+
+                let heart = document.createElement("div")
+
+                heart.className = "heart"
+                heart.innerHTML = "💖"
+
+                heart.style.left = Math.random() * 100 + "vw"
+                heart.style.top = Math.random() * 100 + "vh"
+
+                document.body.appendChild(heart)
+
+                setTimeout(() => heart.remove(), 1500)
+
+            }
+
+            alert("Thank you for giving my heart another chance ❤️")
+
+        }
+
+        /* hug */
+
+        function hug() {
+            alert("Sending the warmest hug across the internet 🤗❤️")
+        }
+
+        /* surprise */
+
+        function surprise() {
+            alert("You are the best thing that ever happened to me ❤️")
+        }
+
+    </script>
+
+</body>
+
+</html>
